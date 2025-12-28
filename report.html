@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Outbreak Prediction Dashboard</title>
+</head>
+<body >
+    <div class="container">
+        <h1>Outbreak Prediction Dashboard</h1>
+
+        <div class="dashboard-grid">
+            <div class="data-card">
+                <div class="card-header">Health Reports</div>
+                <div class="card-content">
+                    <div class="metrics">
+                        <label for="disease-name">Disease Name:</label>
+                        <input type="text" id="disease-name" placeholder="Enter disease name">
+
+                        <label for="percentage-increase">Percentage Increase:</label>
+                        <input type="number" id="percentage-increase" placeholder="Enter percentage increase">
+                        
+                        <label for="current-cases">Current Cases:</label>
+                        <input type="number" id="current-cases" placeholder="Enter current cases">
+                    </div>
+                </div>
+
+                <div class="alert-icon">
+                    <button class="outbreak-alert">Analyze Outbreak</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="summary immediate-actions">
+            <h2>Immediate Actions</h2>
+            <ul>
+                <li>Isolate affected individuals</li>
+                <li>Enhance contact tracing</li>
+                <li>Duplicate testing procedures</li>
+            </ul>
+        </div>
+
+        <div class="summary">
+            <h3>Outbreak Monitor Summary</h3>
+            <ul type="none">
+                <li>Predicted peak in 7 days</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const outbreakButton = document.querySelector(".outbreak-alert");
+            outbreakButton.addEventListener("click", function () {
+                const diseaseName = document.getElementById("disease-name").value.trim();
+                const percentageIncrease = parseFloat(document.getElementById("percentage-increase").value);
+                const currentCases = parseInt(document.getElementById("current-cases").value);
+
+                if (!diseaseName || isNaN(percentageIncrease) || isNaN(currentCases)) {
+                    alert("Please enter valid inputs for all fields.");
+                    return;
+                }
+
+                let riskLevel = "Low";
+                let recommendedActions = "Monitor the situation closely.";
+
+                if (percentageIncrease > 10 && currentCases > 5000) {
+                    riskLevel = "High";
+                    recommendedActions = "Immediate lockdown, mass testing, and vaccination drives.";
+                } else if (percentageIncrease > 5 && currentCases > 1000) {
+                    riskLevel = "Medium";
+                    recommendedActions = "Quarantine, contact tracing, and increased testing.";
+                }
+
+                const analysisResult = `
+                    <h3>Outbreak Analysis</h3>
+                    <ul>
+                        <li>Disease Name: ${diseaseName}</li>
+                        <li>Percentage Increase: ${percentageIncrease}%</li>
+                        <li>Current Cases: ${currentCases}</li>
+                        <li>Risk Level: ${riskLevel}</li>
+                        <li>Recommended Actions: ${recommendedActions}</li>
+                    </ul>
+                `;
+
+                const analysisContainer = document.createElement("div");
+                analysisContainer.classList.add("analysis-popup");
+                analysisContainer.innerHTML = `
+                    <div class="popup-content">
+                        ${analysisResult}
+                        <button class="close-popup">Close</button>
+                    </div>
+                `;
+                document.body.appendChild(analysisContainer);
+
+                const closeButton = analysisContainer.querySelector(".close-popup");
+                closeButton.addEventListener("click", function () {
+                    document.body.removeChild(analysisContainer);
+                });
+            });
+        });
+    </script>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-image: url('background.jpg'); 
+            background-size: cover; 
+            background-position: center;
+            background-repeat: no-repeat; 
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            width: 80%;
+            max-width: 600px;
+        }
+
+        .dashboard-grid {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .data-card {
+            width: 100%;
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-header {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .metrics label {
+            display: block;
+            margin: 10px 0 5px;
+            font-weight: bold;
+        }
+
+        .metrics input {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .alert-icon {
+            margin-top: 15px;
+        }
+
+        .outbreak-alert {
+            background-color: #db1b1b;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .outbreak-alert:hover {
+            background-color: #2d15c9;
+        }
+
+        .summary, .outbreak-alert + h2 {
+            margin-top: 20px;
+        }
+
+        .analysis-popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .popup-content {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        .popup-content h3 {
+            margin-bottom: 15px;
+        }
+
+        .popup-content ul {
+            text-align: left;
+            margin-bottom: 15px;
+        }
+
+        .close-popup {
+            background-color: #e74c3c;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .close-popup:hover {
+            background-color: #c0392b;
+        }
+
+        .immediate-actions {
+            background-color: #ff4d4d;
+            color: #fff; 
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            margin-top: 20px;
+            text-align: left; 
+        }
+
+        .immediate-actions h2 {
+            margin-top: 0;
+        }
+
+        .immediate-actions ul {
+            margin: 10px 0;
+            padding-left: 20px; 
+        }
+
+        .immediate-actions p {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+    </style>
+</body>
+</html>
